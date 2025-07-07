@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/baryhuang-mcp-twitter-noauth-badge.png)](https://mseep.ai/app/baryhuang-mcp-twitter-noauth)
+
 # MCP Server - Twitter NoAuth 
 
 [![Docker Hub](https://img.shields.io/docker/v/buryhuang/mcp-twitter-noauth?label=Docker%20Hub)](https://hub.docker.com/r/buryhuang/mcp-twitter-noauth)
