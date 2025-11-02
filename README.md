@@ -4,6 +4,10 @@
 
 A MCP (Model Context Protocol) server that provides Twitter API access without local credential or token setup. Provides core Twitter operations like searching tweets, getting user tweets, posting tweets, and replying to tweets.
 
+<a href="https://glama.ai/mcp/servers/@baryhuang/mcp-twitter-noauth">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@baryhuang/mcp-twitter-noauth/badge" alt="Server - Twitter NoAuth MCP server" />
+</a>
+
 ## Demo Video
 https://www.youtube.com/watch?v=LOxFqCTPedc
 
@@ -224,4 +228,4 @@ This server requires direct access to your Twitter API credentials. Always keep 
 
 ## License
 
-See the LICENSE file for details. 
+See the LICENSE file for details.
