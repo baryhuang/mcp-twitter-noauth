@@ -1,4 +1,4 @@
-# MCP Server - Twitter NoAuth 
+# MCP Server - Twitter NoAuth
 
 [![Docker Hub](https://img.shields.io/docker/v/buryhuang/mcp-twitter-noauth?label=Docker%20Hub)](https://hub.docker.com/r/buryhuang/mcp-twitter-noauth)
 
@@ -36,7 +36,7 @@ https://www.youtube.com/watch?v=LOxFqCTPedc
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/mcp-twitter-noauth.git
+git clone https://github.com/baryhuang/mcp-twitter-noauth.git
 cd mcp-twitter-noauth
 
 # Install dependencies
@@ -75,6 +75,16 @@ You can configure Claude Desktop to use the Docker image by adding the following
 ```
 
 Note: With this configuration, you'll need to provide your Twitter API credentials in the tool calls as shown in the [Using the Tools](#using-the-tools) section. Twitter credentials are not passed as environment variables to maintain separation between credential storage and server implementation.
+
+## Optional OpenClaw Source Context
+
+This MCP server stays responsible for its own Twitter API calls. If your agent also runs OpenClaw and needs reviewed X/Twitter source context before choosing a search, reply, or post flow, install [TweetClaw](https://github.com/Xquik-dev/tweetclaw) separately:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw@1.6.37
+```
+
+Use TweetClaw for account-scoped context such as tweet search, reply search, follower export, user lookup, media workflows, direct messages, monitors, webhooks, and giveaway draws. Keep any write action behind an explicit review step before calling this MCP server's post or reply tools.
 
 ## Cross-Platform Publishing
 
