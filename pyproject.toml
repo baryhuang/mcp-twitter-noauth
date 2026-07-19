@@ -10,8 +10,8 @@ dependencies = ["mcp>=1.4.1", "python-dotenv>=1.0.1", "requests>=2.31.0", "pytho
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.uv]
-dev-dependencies = ["pyright>=1.1.389"]
+[dependency-groups]
+dev = ["pyright>=1.1.389"]
 
 [project.scripts]
-mcp-server-twitter-noauth = "mcp_server_twitter_noauth:main" 
+mcp-server-twitter-noauth = "mcp_server_twitter_noauth:main"

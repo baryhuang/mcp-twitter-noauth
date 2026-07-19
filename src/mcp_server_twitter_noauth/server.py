@@ -130,7 +130,7 @@ class TwitterClient:
             logger.error(f"Exception in get_user_id_by_username: {str(e)}")
             return json.dumps({"error": str(e), "status": "error"})
 
-    def refresh_token(self, client_id: str, client_secret: str = None) -> str:
+    def refresh_token(self, client_id: str, client_secret: Optional[str] = None) -> str:
         """Refresh the access token using the refresh token
         
         Args:
@@ -172,7 +172,7 @@ class TwitterClient:
             response.raise_for_status()
             
             token_data = response.json()
-            logger.debug(f"Token refresh response: {token_data}")
+            logger.debug("Token refresh succeeded")
             
             # Update access token for API calls
             self.access_token = token_data.get("access_token")
@@ -260,7 +260,12 @@ class TwitterClient:
             logger.error(f"Exception in search_tweets: {str(e)}")
             return json.dumps({"error": str(e), "status": "error"})
 
-    def get_user_tweets(self, user_id: str = None, username: str = None, max_results: int = 10) -> str:
+    def get_user_tweets(
+        self,
+        user_id: Optional[str] = None,
+        username: Optional[str] = None,
+        max_results: int = 10
+    ) -> str:
         """Get recent tweets by a specific user
         
         Args:
@@ -333,7 +338,12 @@ class TwitterClient:
             logger.error(f"Exception in get_user_tweets: {str(e)}")
             return json.dumps({"error": str(e), "status": "error"})
 
-    def get_user_replies(self, user_id: str = None, username: str = None, max_results: int = 10) -> str:
+    def get_user_replies(
+        self,
+        user_id: Optional[str] = None,
+        username: Optional[str] = None,
+        max_results: int = 10
+    ) -> str:
         """Get recent replies by a specific user
         
         Args:
@@ -723,4 +733,4 @@ if __name__ == "__main__":
     import asyncio
     
     # Simplified command-line with no OAuth parameters
-    asyncio.run(main()) 
+    asyncio.run(main())
